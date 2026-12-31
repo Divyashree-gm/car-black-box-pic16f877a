@@ -1,0 +1,10 @@
+build/
+dist/
+debug/
+.generated_files/
+nbproject/private/
+nbproject/Makefile-*
+nbproject/Package-*
+*.o
+*.p1
+*.d
