@@ -14,6 +14,14 @@ The system utilizes an **RTC (DS1307)** for real-time clock management, an **ext
 - **Set Time**: Update the real-time clock.
 - **Change Password**: Update the system access password securely.
 
+## What I Worked With
+- **I2C**: DS1307 RTC and external EEPROM on the same bus
+- **ADC**: potentiometer input scaled to a speed of 0 to 99
+- **UART**: log download to a PC at 9600 baud
+- **Timer0 interrupt**: 20 second inactivity timeout
+- **State machine**: dashboard, login, menu and log screens
+- **Circular buffer**: keeps the last 10 events
+
 ## Hardware Components
 - PIC16F877A Microcontroller
 - 16x2 Character LCD (CLCD)
@@ -57,15 +65,15 @@ The project is organized as an **MPLAB X IDE** project.
 - `dashboard.c`: Code for dashboard display and logic.
 - `menu.c`, `login.c`, `change_password.c`: User interface and authentication logic.
 - `view_and_clear_log.c`, `delete_log.c`, `download_log.c`: Log management operations.
-- `set_time.c`: RTC time configuartion.
+- `set_time.c`: RTC time configuration.
 - `clcd.c` / `clcd.h`: Character LCD driver.
 - `digital_keypad.c` / `digital_keypad.h`: Keypad interface.
-- `adc.c` / `adc.h`: Analog-to-Digital Converter configuartion for speed sensing.
+- `adc.c` / `adc.h`: Analog-to-Digital Converter configuration for speed sensing.
 - `i2c.c` / `i2c.h`: I2C communication protocol drivers.
 - `ds1307.c`: RTC driver.
 - `eeprom.c`: External EEPROM driver.
 - `uart.c` / `uart.h`: UART communication driver.
-- `Timer0.c`: Timer configuartion for system delays or specific periodic tasks.
+- `Timer0.c`: Timer configuration for system delays or specific periodic tasks.
 
 ## How It Works
 The system operates based on a state machine defined in `main.c`. 
@@ -87,7 +95,7 @@ The system operates based on a state machine defined in `main.c`.
 1. **MPLAB X IDE**: Download and install the latest version of MPLAB X IDE from Microchip.
 2. **XC8 Compiler**: Ensure you have the XC8 C Compiler installed and integrated with MPLAB X.
 3. **Hardware Setup**:
-    - Connect the PIC16F877A to the target hardware (CLCD, Keypad, RTC, EEPROM) as per the pin configuartions defined in the respective header files.
+    - Connect the PIC16F877A to the target hardware (CLCD, Keypad, RTC, EEPROM) as per the pin configurations defined in the respective header files.
     - Connect a serial-to-USB TTL converter to the UART pins to view logs on your PC.
     - Alternatively, use a simulator like **Proteus Design Suite** to simulate the hardware environment.
 
@@ -112,3 +120,8 @@ The system operates based on a state machine defined in `main.c`.
     - **Flow Control**: None
 4. On the Car Black Box system menu, navigate to and select **Download Log**.
 5. The logged events will be printed out in the terminal window.
+
+## Future Improvements
+- Add an accelerometer for automatic collision detection
+- Add the date to each log entry
+- Store more than 10 events
